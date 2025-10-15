@@ -28,7 +28,7 @@ app.MapGet("/chat", (string? timestamp) =>
     //timestamp jest w postaci stringa "2025-10-13T13:08:22.1712280+02:00"
     //parsujemy go do formatu obiektu datetime
     DateTime.TryParse(timestamp, out parsedTimestamp);
-    //odpytujemy nasz¹ klasê o wiadomoœci po danym timestampie i wysy³amy
+    //odpytujemy nasz¹ klasê o wiadomoœci po danym timestampie i wysy³am
     return chatHistory.GetMessagesAfter(parsedTimestamp);
 });
 app.MapPost("/chat", (ChatMessage message) =>
